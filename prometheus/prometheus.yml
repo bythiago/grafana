@@ -11,6 +11,7 @@ scrape_configs:
     dns_sd_configs:
       - names:
           - "beyla"
+          - "beyla-1"
         type: A
         port: 9090
     relabel_configs:

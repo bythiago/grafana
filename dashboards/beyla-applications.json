@@ -25,23 +25,6 @@
           "text": "All",
           "value": "$__all"
         }
-      },
-      {
-        "name": "namespace",
-        "type": "query",
-        "datasource": {
-          "type": "prometheus",
-          "uid": "prometheus"
-        },
-        "query": "label_values(http_server_request_duration_seconds_count{service=~\"$service\"}, namespace)",
-        "refresh": 2,
-        "includeAll": true,
-        "multi": true,
-        "current": {
-          "selected": true,
-          "text": "All",
-          "value": "$__all"
-        }
       }
     ]
   },
@@ -93,7 +76,7 @@
       },
       "targets": [
         {
-          "expr": "sum(rate(http_server_request_duration_seconds_count{service=~\"$service\", namespace=~\"$namespace\"}[5m]))",
+          "expr": "sum(rate(http_server_request_duration_seconds_count{service=~\"$service\"}[5m]))",
           "legendFormat": "",
           "refId": "A"
         }
@@ -156,7 +139,7 @@
       },
       "targets": [
         {
-          "expr": "sum(rate(http_server_request_duration_seconds_sum{service=~\"$service\", namespace=~\"$namespace\"}[5m])) / sum(rate(http_server_request_duration_seconds_count{service=~\"$service\", namespace=~\"$namespace\"}[5m])) * 1000",
+          "expr": "sum(rate(http_server_request_duration_seconds_sum{service=~\"$service\"}[5m])) / sum(rate(http_server_request_duration_seconds_count{service=~\"$service\"}[5m])) * 1000",
           "legendFormat": "",
           "refId": "A"
         }
@@ -219,7 +202,7 @@
       },
       "targets": [
         {
-          "expr": "sum(rate(http_server_request_duration_seconds_count{service=~\"$service\", namespace=~\"$namespace\", http_response_status_code=~\"5..\"}[5m])) / sum(rate(http_server_request_duration_seconds_count{service=~\"$service\", namespace=~\"$namespace\"}[5m])) * 100",
+          "expr": "sum(rate(http_server_request_duration_seconds_count{service=~\"$service\", http_response_status_code=~\"5..\"}[5m])) / sum(rate(http_server_request_duration_seconds_count{service=~\"$service\"}[5m])) * 100",
           "legendFormat": "",
           "refId": "A"
         }
@@ -282,7 +265,7 @@
       },
       "targets": [
         {
-          "expr": "(1 - sum(rate(http_server_request_duration_seconds_count{service=~\"$service\", namespace=~\"$namespace\", http_response_status_code=~\"5..\"}[5m])) / sum(rate(http_server_request_duration_seconds_count{service=~\"$service\", namespace=~\"$namespace\"}[5m]))) * 100",
+          "expr": "(1 - sum(rate(http_server_request_duration_seconds_count{service=~\"$service\", http_response_status_code=~\"5..\"}[5m])) / sum(rate(http_server_request_duration_seconds_count{service=~\"$service\"}[5m]))) * 100",
           "legendFormat": "",
           "refId": "A"
         }
@@ -357,7 +340,7 @@
       },
       "targets": [
         {
-          "expr": "sum by (http_route) (rate(http_server_request_duration_seconds_count{service=~\"$service\", namespace=~\"$namespace\"}[5m]))",
+          "expr": "sum by (http_route) (rate(http_server_request_duration_seconds_count{service=~\"$service\"}[5m]))",
           "legendFormat": "{{http_route}}",
           "refId": "A"
         }
@@ -423,7 +406,7 @@
       },
       "targets": [
         {
-          "expr": "sum by (http_response_status_code) (rate(http_server_request_duration_seconds_count{service=~\"$service\", namespace=~\"$namespace\"}[5m]))",
+          "expr": "sum by (http_response_status_code) (rate(http_server_request_duration_seconds_count{service=~\"$service\"}[5m]))",
           "legendFormat": "{{http_response_status_code}}",
           "refId": "A"
         }
@@ -501,7 +484,7 @@
       },
       "targets": [
         {
-          "expr": "histogram_quantile(0.95, sum by (http_route, le) (rate(http_server_request_duration_seconds_bucket{service=~\"$service\", namespace=~\"$namespace\"}[5m]))) * 1000",
+          "expr": "histogram_quantile(0.95, sum by (http_route, le) (rate(http_server_request_duration_seconds_bucket{service=~\"$service\"}[5m]))) * 1000",
           "legendFormat": "{{http_route}}",
           "refId": "A"
         }
@@ -567,7 +550,7 @@
       },
       "targets": [
         {
-          "expr": "histogram_quantile(0.95, sum by (http_response_status_code, le) (rate(http_server_request_duration_seconds_bucket{service=~\"$service\", namespace=~\"$namespace\"}[5m]))) * 1000",
+          "expr": "histogram_quantile(0.95, sum by (http_response_status_code, le) (rate(http_server_request_duration_seconds_bucket{service=~\"$service\"}[5m]))) * 1000",
           "legendFormat": "{{http_response_status_code}}",
           "refId": "A"
         }
@@ -645,7 +628,7 @@
       },
       "targets": [
         {
-          "expr": "sum by (http_route) (rate(http_server_request_body_size_bytes_sum{service=~\"$service\", namespace=~\"$namespace\"}[5m])) / sum by (http_route) (rate(http_server_request_body_size_bytes_count{service=~\"$service\", namespace=~\"$namespace\"}[5m]))",
+          "expr": "sum by (http_route) (rate(http_server_request_body_size_bytes_sum{service=~\"$service\"}[5m])) / sum by (http_route) (rate(http_server_request_body_size_bytes_count{service=~\"$service\"}[5m]))",
           "legendFormat": "{{http_route}}",
           "refId": "A"
         }
@@ -711,7 +694,7 @@
       },
       "targets": [
         {
-          "expr": "sum by (http_route) (rate(http_server_response_body_size_bytes_sum{service=~\"$service\", namespace=~\"$namespace\"}[5m])) / sum by (http_route) (rate(http_server_response_body_size_bytes_count{service=~\"$service\", namespace=~\"$namespace\"}[5m]))",
+          "expr": "sum by (http_route) (rate(http_server_response_body_size_bytes_sum{service=~\"$service\"}[5m])) / sum by (http_route) (rate(http_server_response_body_size_bytes_count{service=~\"$service\"}[5m]))",
           "legendFormat": "{{http_route}}",
           "refId": "A"
         }
@@ -789,7 +772,7 @@
       },
       "targets": [
         {
-          "expr": "sum by (source, target) (rate(traces_service_graph_request_total{service=~\"$service\", namespace=~\"$namespace\"}[5m]))",
+          "expr": "sum by (source, target) (rate(traces_service_graph_request_total{service=~\"$service\"}[5m]))",
           "legendFormat": "{{source}} \u2192 {{target}}",
           "refId": "A"
         }
@@ -855,7 +838,7 @@
       },
       "targets": [
         {
-          "expr": "histogram_quantile(0.95, sum by (source, target, le) (rate(traces_service_graph_request_server_seconds_bucket{service=~\"$service\", namespace=~\"$namespace\"}[5m]))) * 1000",
+          "expr": "histogram_quantile(0.95, sum by (source, target, le) (rate(traces_service_graph_request_server_seconds_bucket{service=~\"$service\"}[5m]))) * 1000",
           "legendFormat": "{{source}} \u2192 {{target}}",
           "refId": "A"
         }
@@ -933,7 +916,7 @@
       },
       "targets": [
         {
-          "expr": "sum(increase(http_server_request_duration_seconds_bucket{service=~\"$service\", namespace=~\"$namespace\"}[5m])) by (le)",
+          "expr": "sum(increase(http_server_request_duration_seconds_bucket{service=~\"$service\"}[5m])) by (le)",
           "legendFormat": "{{le}}",
           "refId": "A",
           "format": "heatmap"
