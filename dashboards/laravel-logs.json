@@ -75,7 +75,7 @@
       },
       "targets": [
         {
-          "expr": "sum by (level) (count_over_time({container=~\"$container\"} | json | level_name=~\"$level\"} [1m]))",
+          "expr": "sum by (level_name) (count_over_time({container=~\"$container\"} | json | __error__=\"\" | level_name =~ \"$level\" [1m]))",
           "legendFormat": "{{level_name}}",
           "refId": "A"
         }
@@ -126,12 +126,12 @@
       },
       "targets": [
         {
-          "expr": "sum(count_over_time({container=~\"$container\"} | json | level_name=~\"ERROR|CRITICAL\"} [5m]))",
+          "expr": "sum(count_over_time({container=~\"$container\"} | json | __error__=\"\" | level_name =~ \"ERROR|CRITICAL\" [5m]))",
           "legendFormat": "Erros (5min)",
           "refId": "A"
         },
         {
-          "expr": "sum(count_over_time({container=~\"$container\"} | json | level_name=~\"INFO\"} [5m]))",
+          "expr": "sum(count_over_time({container=~\"$container\"} | json | __error__=\"\" | level_name =~ \"INFO\" [5m]))",
           "legendFormat": "Info (5min)",
           "refId": "B"
         }
@@ -167,7 +167,7 @@
       },
       "targets": [
         {
-          "expr": "sum by (level_name) (count_over_time({container=~\"$container\"} | json [1h]))",
+          "expr": "sum by (level_name) (count_over_time({container=~\"$container\"} | json | __error__=\"\" [1h]))",
           "legendFormat": "{{level_name}}",
           "refId": "A"
         }
@@ -244,7 +244,7 @@
       },
       "targets": [
         {
-          "expr": "{container=~\"$container\"} | json | level_name=~\"ERROR|CRITICAL\"",
+          "expr": "{container=~\"$container\"} | json | __error__=\"\" | level_name =~ \"ERROR|CRITICAL\"",
           "refId": "A"
         }
       ],
@@ -269,7 +269,7 @@
       },
       "targets": [
         {
-          "expr": "{container=~\"$container\"} | json | level_name=~\"$level\"",
+          "expr": "{container=~\"$container\"} | json | __error__=\"\" | level_name =~ \"$level\"",
           "refId": "A"
         }
       ],
